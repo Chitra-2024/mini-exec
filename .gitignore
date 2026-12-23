@@ -1,0 +1,4 @@
+build/
+*.exe
+mini_exec
+tests_run
