@@ -14,9 +14,10 @@ book, and a TWAP algorithm buys a large order in slices, with risk checks before
 - Price-time priority: a sorted map of levels, a FIFO list per level.
 - Single-producer single-consumer queue: no locks.
 - The book is owned by one thread, so it needs no lock.
+- Two separate demos: the TWAP engine runs in one process; exchange and trader
+  show UDP multicast with TCP recovery on one machine.
 - Latency is measured from the scheduled send time, so delays are not hidden.
 
 ## Limitations
 - The book allocates memory on each new order. A preallocated pool would fix this.
-- Everything runs in one process: no network.
 - Synthetic orders, and our own orders match directly against the simulated book.
